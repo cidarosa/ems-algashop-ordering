@@ -4,4 +4,5 @@ import com.algaworks.algashop.ordering.infrastructure.persistence.entity.OrderPe
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface OrderPersistenceEntityRepository extends JpaRepository<OrderPersistenceEntity, Long> {
+
 }

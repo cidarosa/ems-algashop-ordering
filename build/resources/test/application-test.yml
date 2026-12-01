@@ -2,7 +2,7 @@ spring:
   application:
     name: ordering
   datasource:
-    url: 'jdbc:h2:file:../databases/ordering;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;'
+    url: 'jdbc:h2:mem:ordering-test'
     driverClassName: org.h2.Driver
     username: sa
     password: '123'
@@ -11,7 +11,7 @@ spring:
       enabled: 'true'
       settings.web-allow-others: 'true'
   jpa:
-    database-platform: org.hibernate.dialect.H2Dialect
+#    database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
       ddl-auto: update
     show-sql: 'true'
