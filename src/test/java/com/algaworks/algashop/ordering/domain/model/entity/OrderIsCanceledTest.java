@@ -14,14 +14,14 @@ public class OrderIsCanceledTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isFalse(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.DRAFT));
 
         order.cancel();
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
     }
 
@@ -32,7 +32,7 @@ public class OrderIsCanceledTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isFalse(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNull(),
                 (o) -> Assertions.assertThat(o.totalAmount()).isEqualTo(new Money("6210")),
                 (o) -> Assertions.assertThat(o.totalItems()).isEqualTo(new Quantity(3)),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.PAID));

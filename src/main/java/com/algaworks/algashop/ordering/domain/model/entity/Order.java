@@ -35,7 +35,7 @@ public class Order implements AggregateRoot<OrderId> {
 
     private OffsetDateTime placedAt;
     private OffsetDateTime paidAt;
-    private OffsetDateTime calceledAt;
+    private OffsetDateTime canceledAt;
     private OffsetDateTime readyAt;
 
     private Billing billing;
@@ -49,7 +49,7 @@ public class Order implements AggregateRoot<OrderId> {
     public Order(OrderId id, CustomerId customerId,
                  Money totalAmount, Quantity totalItems,
                  OffsetDateTime placedAt, OffsetDateTime paidAt,
-                 OffsetDateTime calceledAt, OffsetDateTime readyAt,
+                 OffsetDateTime canceledAt, OffsetDateTime readyAt,
                  Billing billing, Shipping shipping,
                  OrderStatus status, PaymentMethod paymentMethod,
                  Set<OrderItem> items) {
@@ -59,7 +59,7 @@ public class Order implements AggregateRoot<OrderId> {
         this.setTotalItems(totalItems);
         this.setPlacedAt(placedAt);
         this.setPaidAt(paidAt);
-        this.setCalceledAt(calceledAt);
+        this.setCanceledAt(canceledAt);
         this.setReadyAt(readyAt);
         this.setBilling(billing);
         this.setShipping(shipping);
@@ -223,8 +223,8 @@ public class Order implements AggregateRoot<OrderId> {
         return paidAt;
     }
 
-    public OffsetDateTime calceledAt() {
-        return calceledAt;
+    public OffsetDateTime canceledAt() {
+        return canceledAt;
     }
 
     public OffsetDateTime readyAt() {
@@ -263,7 +263,7 @@ public class Order implements AggregateRoot<OrderId> {
     }
 
     public void cancel() {
-        this.setCalceledAt(OffsetDateTime.now());
+        this.setCanceledAt(OffsetDateTime.now());
         this.changeStatus(OrderStatus.CANCELED);
     }
 
@@ -365,8 +365,8 @@ public class Order implements AggregateRoot<OrderId> {
         this.paidAt = paidAt;
     }
 
-    private void setCalceledAt(OffsetDateTime calceledAt) {
-        this.calceledAt = calceledAt;
+    private void setCanceledAt(OffsetDateTime canceledAt) {
+        this.canceledAt = canceledAt;
     }
 
     private void setReadyAt(OffsetDateTime readyAt) {

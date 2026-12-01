@@ -15,7 +15,7 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isFalse(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.DRAFT)
         );
 
@@ -23,8 +23,8 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
     }
 
@@ -35,7 +35,7 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isFalse(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.PLACED)
         );
 
@@ -43,8 +43,8 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
     }
 
@@ -55,7 +55,7 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isFalse(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.PAID)
         );
 
@@ -63,8 +63,8 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
     }
 
@@ -75,15 +75,15 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isFalse(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.READY));
 
         order.cancel();
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isBeforeOrEqualTo(OffsetDateTime.now()),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
     }
 
@@ -94,7 +94,7 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
 
         Assertions.assertThatExceptionOfType(OrderStatusCannotBeChangedException.class)
@@ -102,7 +102,7 @@ public class OrderCancelTest {
 
         Assertions.assertWith(order,
                 (o) -> Assertions.assertThat(o.isCanceled()).isTrue(),
-                (o) -> Assertions.assertThat(o.calceledAt()).isNotNull(),
+                (o) -> Assertions.assertThat(o.canceledAt()).isNotNull(),
                 (o) -> Assertions.assertThat(o.status()).isEqualTo(OrderStatus.CANCELED));
     }
 }

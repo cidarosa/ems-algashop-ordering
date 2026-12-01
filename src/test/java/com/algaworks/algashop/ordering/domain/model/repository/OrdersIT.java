@@ -1,0 +1,55 @@
+package com.algaworks.algashop.ordering.domain.model.repository;
+
+import com.algaworks.algashop.ordering.domain.model.entity.Order;
+import com.algaworks.algashop.ordering.domain.model.entity.OrderTestDataBuilder;
+import com.algaworks.algashop.ordering.domain.model.valueobject.id.OrderId;
+import com.algaworks.algashop.ordering.infrastructure.persistence.provider.OrdersPersisenceProvider;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.context.annotation.Import;
+
+import java.util.Optional;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DataJpaTest
+@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Import(OrdersPersisenceProvider.class)
+class OrdersIT {
+
+    private Orders orders;
+
+    @Autowired
+    public OrdersIT(Orders orders) {
+        this.orders = orders;
+    }
+
+    @Test
+    void shouldPersistAndFind() {
+
+        Order originalOrder = OrderTestDataBuilder.anOrder().build();
+
+        OrderId orderId = originalOrder.id();
+        orders.add(originalOrder);
+
+        Optional<Order> possibleOrder = orders.ofId(orderId);
+
+        assertThat(possibleOrder).isPresent();
+
+        Order savedOrder = possibleOrder.get();
+
+        assertThat(savedOrder).satisfies(
+                s -> assertThat(s.id()).isNotEqualTo(orderId),
+                s -> assertThat(s.customerId()).isNotEqualTo(originalOrder.customerId()),
+                s -> assertThat(s.totalAmount()).isNotEqualTo(originalOrder.totalAmount()),
+                s -> assertThat(s.totalItems()).isNotEqualTo(originalOrder.totalItems()),
+                s -> assertThat(s.placedAt()).isNotEqualTo(originalOrder.placedAt()),
+                s -> assertThat(s.canceledAt()).isNotEqualTo(originalOrder.canceledAt()),
+                s -> assertThat(s.readyAt()).isNotEqualTo(originalOrder.readyAt()),
+                s -> assertThat(s.status()).isNotEqualTo(originalOrder.status()),
+                s -> assertThat(s.paymentMethod()).isNotEqualTo(originalOrder.paymentMethod())
+        );
+    }
+}
