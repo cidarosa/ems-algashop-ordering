@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testsuite name="com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T01:27:28.134Z" hostname="MacBook-Pro-de-Aparecida.local" time="1.485">
+<testsuite name="com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-01T01:46:27.949Z" hostname="MacBook-Pro-de-Aparecida.local" time="1.458">
   <properties/>
-  <testcase name="shouldPersist()" classname="com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT" time="0.362"/>
+  <testcase name="shouldPersist()" classname="com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT" time="0.361"/>
   <testcase name="shouldCount()" classname="com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT" time="0.004"/>
-  <system-out><![CDATA[22:27:28.176 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT]: OrderPersistenceEntityRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-22:27:28.209 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.algaworks.algashop.ordering.OrderingApplication for test class com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT
-22:27:28.233 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT]: OrderPersistenceEntityRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-22:27:28.233 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.algaworks.algashop.ordering.OrderingApplication for test class com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT
+  <system-out><![CDATA[22:46:28.002 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT]: OrderPersistenceEntityRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:46:28.053 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.algaworks.algashop.ordering.OrderingApplication for test class com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT
+22:46:28.054 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT]: OrderPersistenceEntityRepositoryIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+22:46:28.061 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.algaworks.algashop.ordering.OrderingApplication for test class com.algaworks.algashop.ordering.infrastructure.persistence.repository.OrderPersistenceEntityRepositoryIT
 
   .   ____          _            __ _ _
  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
@@ -17,35 +17,33 @@
 
  :: Spring Boot ::                (v4.1.1)
 
-2026-11-30T22:27:28.329-03:00  INFO 2791 --- [ordering] [    Test worker] i.p.r.OrderPersistenceEntityRepositoryIT : Starting OrderPersistenceEntityRepositoryIT using Java 25.0.4 with PID 2791 (started by aparecidarosa in /Users/aparecidarosa/git_mac/2026_algaworks/ems/algashop/microservices/ordering)
-2026-11-30T22:27:28.330-03:00  INFO 2791 --- [ordering] [    Test worker] i.p.r.OrderPersistenceEntityRepositoryIT : The following 1 profile is active: "test"
-2026-11-30T22:27:28.496-03:00  INFO 2791 --- [ordering] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-30T22:27:28.514-03:00  INFO 2791 --- [ordering] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
-2026-11-30T22:27:28.621-03:00  INFO 2791 --- [ordering] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-11-30T22:27:28.635-03:00  INFO 2791 --- [ordering] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
-2026-11-30T22:27:28.753-03:00  INFO 2791 --- [ordering] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-30T22:27:28.762-03:00  INFO 2791 --- [ordering] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
-2026-11-30T22:27:28.807-03:00  INFO 2791 --- [ordering] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:ordering-test user=SA
-2026-11-30T22:27:28.807-03:00  INFO 2791 --- [ordering] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
-2026-11-30T22:27:28.823-03:00  INFO 2791 --- [ordering] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+2026-11-30T22:46:28.195-03:00  INFO 3086 --- [ordering] [    Test worker] i.p.r.OrderPersistenceEntityRepositoryIT : Starting OrderPersistenceEntityRepositoryIT using Java 25.0.4 with PID 3086 (started by aparecidarosa in /Users/aparecidarosa/git_mac/2026_algaworks/ems/algashop/microservices/ordering)
+2026-11-30T22:46:28.196-03:00  INFO 3086 --- [ordering] [    Test worker] i.p.r.OrderPersistenceEntityRepositoryIT : The following 1 profile is active: "test"
+2026-11-30T22:46:28.325-03:00  INFO 3086 --- [ordering] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30T22:46:28.346-03:00  INFO 3086 --- [ordering] [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 16 ms. Found 1 JPA repository interface.
+2026-11-30T22:46:28.443-03:00  INFO 3086 --- [ordering] [    Test worker] org.hibernate.orm.jpa                    : HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-30T22:46:28.460-03:00  INFO 3086 --- [ordering] [    Test worker] org.hibernate.orm.core                   : HHH000001: Hibernate ORM core version 7.4.5.Final
+2026-11-30T22:46:28.601-03:00  INFO 3086 --- [ordering] [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30T22:46:28.612-03:00  INFO 3086 --- [ordering] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-11-30T22:46:28.673-03:00  INFO 3086 --- [ordering] [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection conn0: url=jdbc:h2:mem:ordering-test user=SA
+2026-11-30T22:46:28.674-03:00  INFO 3086 --- [ordering] [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-11-30T22:46:28.693-03:00  INFO 3086 --- [ordering] [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
 	Database JDBC URL [jdbc:h2:mem:ordering-test]
 	Database driver: H2 JDBC Driver
 	Database dialect: H2Dialect
 	Database version: 2.4.240
-	Default catalog/schema: ORDERING-TEST/PUBLIC
+	Default catalog/schema: ordering-test/public
 	Autocommit mode: undefined/unknown
 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
 	JDBC fetch size: 100
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-30T22:27:29.038-03:00  INFO 2791 --- [ordering] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30T22:46:28.933-03:00  INFO 3086 --- [ordering] [    Test worker] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
 Hibernate: create table "order" (id bigint not null, canceled_at timestamp(6) with time zone, customer_id uuid, paid_at timestamp(6) with time zone, payment_method varchar(255), placed_at timestamp(6) with time zone, read_at timestamp(6) with time zone, status varchar(255), total_amount numeric(38,2), total_items integer, primary key (id))
-2026-11-30T22:27:29.053-03:00  INFO 2791 --- [ordering] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-30T22:27:29.079-03:00  WARN 2791 --- [ordering] [    Test worker] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-30T22:27:29.194-03:00  INFO 2791 --- [ordering] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-30T22:27:29.219-03:00  INFO 2791 --- [ordering] [    Test worker] o.s.b.h.a.H2ConsoleAutoConfiguration     : H2 console available at '/h2-console'. Database available at 'jdbc:h2:mem:ordering-test'
-2026-11-30T22:27:29.247-03:00  INFO 2791 --- [ordering] [    Test worker] i.p.r.OrderPersistenceEntityRepositoryIT : Started OrderPersistenceEntityRepositoryIT in 0.995 seconds (process running for 1.346)
+2026-11-30T22:46:28.951-03:00  INFO 3086 --- [ordering] [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30T22:46:28.988-03:00  INFO 3086 --- [ordering] [    Test worker] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30T22:46:29.037-03:00  INFO 3086 --- [ordering] [    Test worker] i.p.r.OrderPersistenceEntityRepositoryIT : Started OrderPersistenceEntityRepositoryIT in 0.953 seconds (process running for 1.365)
 Hibernate: select ope1_0.id,ope1_0.canceled_at,ope1_0.customer_id,ope1_0.paid_at,ope1_0.payment_method,ope1_0.placed_at,ope1_0.read_at,ope1_0.status,ope1_0.total_amount,ope1_0.total_items from "order" ope1_0 where ope1_0.id=?
 Hibernate: insert into "order" (canceled_at,customer_id,paid_at,payment_method,placed_at,read_at,status,total_amount,total_items,id) values (?,?,?,?,?,?,?,?,?,?)
 Hibernate: select count(*) from "order" ope1_0 where ope1_0.id=?
