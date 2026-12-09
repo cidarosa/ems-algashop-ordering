@@ -1,19 +1,19 @@
 package com.algaworks.algashop.ordering.infrastructure.persistence.repository;
 
-import com.algaworks.algashop.ordering.domain.model.utility.IdGenerator;
+import com.algaworks.algashop.ordering.infrastructure.persistence.config.SpringDataAuditingConfig;
 import com.algaworks.algashop.ordering.infrastructure.persistence.entity.OrderPersistenceEntity;
 import com.algaworks.algashop.ordering.infrastructure.persistence.entity.OrderPersistenceEntityTestDataBuilder;
-import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
 import org.springframework.boot.jdbc.test.autoconfigure.AutoConfigureTestDatabase;
+import org.springframework.context.annotation.Import;
 
-import java.math.BigDecimal;
-import java.time.OffsetDateTime;
+import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
+@Import(SpringDataAuditingConfig.class)
 class OrderPersistenceEntityRepositoryIT {
 
     private final OrderPersistenceEntityRepository orderPersistenceEntityRepository;
@@ -30,14 +30,27 @@ class OrderPersistenceEntityRepositoryIT {
 
         orderPersistenceEntityRepository.saveAndFlush(entity);
 
-        Assertions.assertThat(orderPersistenceEntityRepository.existsById(entity.getId())).isTrue();
+        assertThat(orderPersistenceEntityRepository.existsById(entity.getId())).isTrue();
 
     }
 
     @Test
     void shouldCount(){
         long ordersCount = orderPersistenceEntityRepository.count();
-        Assertions.assertThat(ordersCount).isZero();
+        assertThat(ordersCount).isZero();
+
+    }
+
+    @Test
+    void shouldSetAuditingValues(){
+
+        OrderPersistenceEntity entity = OrderPersistenceEntityTestDataBuilder.existingOrder().build();
+
+        entity = orderPersistenceEntityRepository.saveAndFlush(entity);
+
+        assertThat(entity.getCreatedByUserId()).isNotNull();
+        assertThat(entity.getLastModifiedAt()).isNotNull();
+        assertThat(entity.getLastModifiedByUserId()).isNotNull();
 
     }
 
