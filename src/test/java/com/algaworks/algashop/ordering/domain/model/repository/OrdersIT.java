@@ -4,6 +4,7 @@ import com.algaworks.algashop.ordering.domain.model.entity.Order;
 import com.algaworks.algashop.ordering.domain.model.entity.OrderTestDataBuilder;
 import com.algaworks.algashop.ordering.domain.model.valueobject.id.OrderId;
 import com.algaworks.algashop.ordering.infrastructure.persistence.assembler.OrderPersistenceEntityAssembler;
+import com.algaworks.algashop.ordering.infrastructure.persistence.disassembler.OrderPersistenceEntityDisassembler;
 import com.algaworks.algashop.ordering.infrastructure.persistence.provider.OrdersPersisenceProvider;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,7 +18,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 @DataJpaTest
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
-@Import({OrdersPersisenceProvider.class, OrderPersistenceEntityAssembler.class})
+@Import({OrdersPersisenceProvider.class,
+        OrderPersistenceEntityAssembler.class,
+        OrderPersistenceEntityDisassembler.class})
+
 class OrdersIT {
 
     private Orders orders;
@@ -42,15 +46,15 @@ class OrdersIT {
         Order savedOrder = possibleOrder.get();
 
         assertThat(savedOrder).satisfies(
-                s -> assertThat(s.id()).isNotEqualTo(orderId),
-                s -> assertThat(s.customerId()).isNotEqualTo(originalOrder.customerId()),
-                s -> assertThat(s.totalAmount()).isNotEqualTo(originalOrder.totalAmount()),
-                s -> assertThat(s.totalItems()).isNotEqualTo(originalOrder.totalItems()),
-                s -> assertThat(s.placedAt()).isNotEqualTo(originalOrder.placedAt()),
-                s -> assertThat(s.canceledAt()).isNotEqualTo(originalOrder.canceledAt()),
-                s -> assertThat(s.readyAt()).isNotEqualTo(originalOrder.readyAt()),
-                s -> assertThat(s.status()).isNotEqualTo(originalOrder.status()),
-                s -> assertThat(s.paymentMethod()).isNotEqualTo(originalOrder.paymentMethod())
+                s -> assertThat(s.id()).isEqualTo(orderId),
+                s -> assertThat(s.customerId()).isEqualTo(originalOrder.customerId()),
+                s -> assertThat(s.totalAmount()).isEqualTo(originalOrder.totalAmount()),
+                s -> assertThat(s.totalItems()).isEqualTo(originalOrder.totalItems()),
+                s -> assertThat(s.placedAt()).isEqualTo(originalOrder.placedAt()),
+                s -> assertThat(s.canceledAt()).isEqualTo(originalOrder.canceledAt()),
+                s -> assertThat(s.readyAt()).isEqualTo(originalOrder.readyAt()),
+                s -> assertThat(s.status()).isEqualTo(originalOrder.status()),
+                s -> assertThat(s.paymentMethod()).isEqualTo(originalOrder.paymentMethod())
         );
     }
 }
