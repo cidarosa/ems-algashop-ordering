@@ -22,7 +22,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 @Import({OrdersPersisenceProvider.class,
         OrderPersistenceEntityAssembler.class,
         OrderPersistenceEntityDisassembler.class})
-
 class OrdersIT {
 
     private Orders orders;
@@ -60,7 +59,7 @@ class OrdersIT {
     }
 
     @Test
-    void shouldUpdateExistingOrder(){
+    void shouldUpdateExistingOrder() {
 
         Order order = OrderTestDataBuilder.anOrder().status(OrderStatus.PLACED).build();
         orders.add(order);
@@ -73,5 +72,27 @@ class OrdersIT {
         order = orders.ofId(order.id()).orElseThrow();
 
         assertThat(order.isPaid()).isTrue();
+    }
+
+    @Test // problema da concorrencia
+    void shouldAllowStaleUpdates() {
+
+        Order order = OrderTestDataBuilder.anOrder().status(OrderStatus.PLACED).build();
+
+        orders.add(order);
+
+        Order orderT1 = orders.ofId(order.id()).orElseThrow();
+        Order orderT2 = orders.ofId(order.id()).orElseThrow();
+
+        orderT1.markAsPaid();
+        orders.add(orderT1);
+
+        orderT2.cancel();
+        orders.add(orderT2);
+
+        Order savedOrder = orders.ofId(order.id()).orElseThrow();
+
+        assertThat(savedOrder.paidAt()).isNotNull();
+        assertThat(savedOrder.canceledAt()).isNotNull();
     }
 }
