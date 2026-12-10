@@ -29,6 +29,7 @@ public class OrderPersistenceEntityDisassembler {
                 .canceledAt(persistenceEntity.getCanceledAt())
                 .readyAt(persistenceEntity.getReadAt())
                 .items(new HashSet<>())
+                .version(persistenceEntity.getVersion())
                 .build();
     }
 }

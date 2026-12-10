@@ -46,13 +46,15 @@ public class Order implements AggregateRoot<OrderId> {
 
     private Set<OrderItem> items;
 
-    public Order(OrderId id, CustomerId customerId,
+    private Long version;
+
+    public Order(OrderId id,  CustomerId customerId,
                  Money totalAmount, Quantity totalItems,
                  OffsetDateTime placedAt, OffsetDateTime paidAt,
                  OffsetDateTime canceledAt, OffsetDateTime readyAt,
                  Billing billing, Shipping shipping,
                  OrderStatus status, PaymentMethod paymentMethod,
-                 Set<OrderItem> items) {
+                 Set<OrderItem> items, Long version) {
         this.setId(id);
         this.setCustomerId(customerId);
         this.setTotalAmount(totalAmount);
@@ -66,6 +68,7 @@ public class Order implements AggregateRoot<OrderId> {
         this.setStatus(status);
         this.setPaymentMethod(paymentMethod);
         this.setItems(items);
+        this.setVersion(version);
     }
 
     //factory para pedido que não existe
@@ -83,7 +86,8 @@ public class Order implements AggregateRoot<OrderId> {
                 null,
                 OrderStatus.DRAFT,
                 null,
-                new HashSet<>()
+                new HashSet<>(),
+                null //version
         );
     }
 
@@ -201,6 +205,10 @@ public class Order implements AggregateRoot<OrderId> {
     //getters - record Style
     public OrderId id() {
         return id;
+    }
+
+    public Long version(){
+        return version;
     }
 
     public CustomerId customerId() {
@@ -340,6 +348,11 @@ public class Order implements AggregateRoot<OrderId> {
     private void setId(OrderId id) {
         Objects.requireNonNull(id);
         this.id = id;
+    }
+
+    //version
+    public void setVersion(Long version){
+        this.version = version;
     }
 
     private void setCustomerId(CustomerId customerId) {

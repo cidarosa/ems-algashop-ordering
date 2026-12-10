@@ -9,10 +9,10 @@ public class OrderPersistenceEntityAssembler {
 
     public OrderPersistenceEntity fromDomain(Order order){
 
-        return merger(new OrderPersistenceEntity(), order);
+        return merge(new OrderPersistenceEntity(), order);
     }
 
-    public OrderPersistenceEntity merger(OrderPersistenceEntity orderPersistenceEntity, Order order){
+    public OrderPersistenceEntity merge(OrderPersistenceEntity orderPersistenceEntity, Order order){
 
         orderPersistenceEntity.setId(order.id().value().toLong());
         orderPersistenceEntity.setCustomerId(order.customerId().value());
@@ -24,6 +24,8 @@ public class OrderPersistenceEntityAssembler {
         orderPersistenceEntity.setPaidAt(order.paidAt());
         orderPersistenceEntity.setCanceledAt(order.canceledAt());
         orderPersistenceEntity.setReadAt(order.readyAt());
+
+        orderPersistenceEntity.setVersion(order.version());
 
         return orderPersistenceEntity;
     }
