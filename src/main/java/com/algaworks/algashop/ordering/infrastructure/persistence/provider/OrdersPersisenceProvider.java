@@ -35,11 +35,30 @@ public class OrdersPersisenceProvider implements Orders {
     @Override
     public void add(Order aggregateRoot) {
 
+        long orderId = aggregateRoot.id().value().toLong();
+
+        persistenceRepository.findById(orderId)
+                .ifPresentOrElse(
+                        (persistenceEntity) ->{
+                            update(aggregateRoot, persistenceEntity);
+                        },
+                        () ->{
+                            insert(aggregateRoot);
+                        }
+                );
+
+    }
+
+    private void update(Order aggregateRoot, OrderPersistenceEntity persistenceEntity) {
+
+         persistenceEntity = assembler.merger(persistenceEntity, aggregateRoot);
+         persistenceRepository.saveAndFlush(persistenceEntity);
+
+    }
+
+    private void insert(Order aggregateRoot) {
+
         OrderPersistenceEntity persistenceEntity = assembler.fromDomain(aggregateRoot);
-//        var persistenceEntity = OrderPersistenceEntity.builder()
-//                .id(aggregateRoot.id().value().toLong())
-//                .customerId(aggregateRoot.customerId().value())
-//                .build();
 
         persistenceRepository.saveAndFlush(persistenceEntity);
 
